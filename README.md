@@ -63,7 +63,9 @@ To measure again: `python3 bench/speed.py`. The numbers are in [speed.json](benc
 
 ## Does it trigger?
 
-Measured on 2026-12-26. OpenCode ran in [pearl](https://github.com/vasilvestre/pearl) with `muse-ember-1.1`, 90 other skills installed and 3 trials per request. Claude Code ran Opus 5.6, 1 trial per request.
+**This table is about the first version**, written for Node and without the registries. The current one is being measured with the same requests, and its numbers will replace these.
+
+OpenCode ran in [pearl](https://github.com/vasilvestre/pearl) with `muse-ember-1.1`, 90 other skills installed and 3 trials per request. Claude Code ran Opus 5.6, 1 trial per request.
 
 | Request | Claude Code | OpenCode |
 | --- | --- | --- |
@@ -71,12 +73,12 @@ Measured on 2026-12-26. OpenCode ran in [pearl](https://github.com/vasilvestre/p
 | A new tool in no particular language | 3 of 3 | 0 of 9 |
 | A fix, a test, a small addition, a throwaway script | 0 of 4 | 0 of 15 |
 
-The last line should be zero, and is. The registries and the move from Node to Blood came after these runs. The description that triggers the skill did not change, and 15 of 16 more OpenCode trials on Blood requests searched first.
+The last line should be zero, and is. The description, which is what triggers the skill, has not changed since. On the current version we only have 8 OpenCode trials so far, all on Blood requests: 7 searched first, and 1 added Blood's own YAML package without opening the skill.
 
 ## Limits
 
 - OpenCode with that model does not think of it outside Blood. Other wordings and a reminder in `AGENTS.md` did not fix it.
-- The skill tells the agent to fetch nothing without your yes. In 2 of the 11 OpenCode trials that searched, it still added one of Blood's official packages when nobody answered. None fetched a stranger's project.
+- The skill tells the agent to fetch nothing without your yes. With the first version, in 2 of the 11 OpenCode trials that searched, it still added one of Blood's official packages when nobody answered. None fetched a stranger's project.
 - Catalogue text is written by strangers. The search strips control characters, caps it and rebuilds the links, and the skill tells the agent to treat it as data. That lowers the risk, it does not remove it.
 
 ## Test
