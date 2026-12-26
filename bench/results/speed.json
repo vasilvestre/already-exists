@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-26",
+ "system": "Linux x86_64, 16 threads",
+ "node": "v26.13.1",
+ "blood": "blood 0.0.22 (#22a8a91f, store vintage #97d9c993)",
+ "results": {
+  "node, with Nix": {
+   "first search": {
+    "runs": 5,
+    "median_s": 4.066,
+    "min_s": 3.949,
+    "max_s": 4.162,
+    "peak_mb": 577
+   },
+   "cache_mb": 9.2,
+   "next searches": {
+    "runs": 30,
+    "median_s": 0.24,
+    "min_s": 0.228,
+    "max_s": 1.125,
+    "peak_mb": 190
+   }
+  },
+  "node": {
+   "first search": {
+    "runs": 5,
+    "median_s": 1.011,
+    "min_s": 0.926,
+    "max_s": 1.13,
+    "peak_mb": 277
+   },
+   "cache_mb": 2.3,
+   "next searches": {
+    "runs": 30,
+    "median_s": 0.096,
+    "min_s": 0.092,
+    "max_s": 0.468,
+    "peak_mb": 99
+   }
+  },
+  "blood": {
+   "compile": {
+    "runs": 3,
+    "median_s": 4.09,
+    "min_s": 4.05,
+    "max_s": 4.6
+   },
+   "first search": {
+    "runs": 5,
+    "median_s": 0.788,
+    "min_s": 0.767,
+    "max_s": 1.042,
+    "peak_mb": 142
+   },
+   "cache_mb": 1.5,
+   "next searches": {
+    "runs": 30,
+    "median_s": 0.097,
+    "min_s": 0.09,
+    "max_s": 0.451,
+    "peak_mb": 16
+   }
+  },
+  "blood --release": {
+   "compile": {
+    "runs": 3,
+    "median_s": 4.38,
+    "min_s": 4.35,
+    "max_s": 4.43
+   },
+   "first search": {
+    "runs": 5,
+    "median_s": 0.54,
+    "min_s": 0.488,
+    "max_s": 0.59,
+    "peak_mb": 141
+   },
+   "cache_mb": 1.5,
+   "next searches": {
+    "runs": 30,
+    "median_s": 0.033,
+    "min_s": 0.031,
+    "max_s": 0.16,
+    "peak_mb": 16
+   }
+  }
+ }
+}

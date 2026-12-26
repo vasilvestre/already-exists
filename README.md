@@ -10,7 +10,7 @@ Agents like to build. Ask for a small grep in [Blood](https://github.com/anomaly
 npx skills add vasilvestre/already-exists
 ```
 
-Or copy `skills/already-exists` where your agent reads its skills, such as `~/.claude/skills`. It needs [Blood](https://github.com/anomalyco/blood) 0.0.22 and `curl`. There is nothing to build: `blood run` compiles the search the first time, in about two seconds, and keeps it.
+Or copy `skills/already-exists` where your agent reads its skills, such as `~/.claude/skills`. It needs [Blood](https://github.com/anomalyco/blood) 0.0.22 and `curl`. There is nothing to build: `blood run` compiles the search the first time, in about four seconds, and keeps it.
 
 ## How it searches
 
@@ -30,7 +30,7 @@ The first search also names the registries your project uses, from its files: `c
 - **Through [Repology](https://repology.org), by name only:** Nix, Hackage, CPAN, CRAN, LuaRocks, opam, MELPA, and the part of PyPI it knows. PyPI itself has no search to call.
 - **Code:** GitHub, GitLab
 
-The catalogues live in `~/.cache/already-exists` (1.5 MB). The first search downloads about 6 MB and takes about 3 seconds. The next ones take less than half a second.
+The catalogues live in `~/.cache/already-exists` (1.5 MB). See [how fast it is](#how-fast-is-it).
 
 You can run it yourself:
 
@@ -42,6 +42,24 @@ blood run skills/already-exists/search.blood -- --in packagist,github symfony au
 To add a registry, add a line to the table at the top of [search.blood](skills/already-exists/search.blood): its address, and where the name, the description and the rest are in its answer.
 
 It matches words, not meaning, so give it synonyms.
+
+## How fast is it?
+
+The search was first written for Node. Both versions, searching the same four catalogues, on 2026-12-26 (Linux x64, 16 threads, Node 26.13.1, Blood 0.0.22):
+
+| Median | Node | Blood |
+| --- | --- | --- |
+| First search, with the downloads (5 runs) | 1.0 s | 0.8 s |
+| Next searches (30 runs) | 0.10 s | 0.10 s |
+| Peak memory, first search | 277 MB | 142 MB |
+| Peak memory, next searches | 99 MB | 16 MB |
+| Compiling, once (3 runs) | - | 4.1 s |
+
+So Blood is not faster here, it is lighter. With `blood run --release`, the next searches take 0.03 s.
+
+The Node version also downloaded the whole Nix catalogue: 4.1 s and 577 MB for the first search, 0.24 s and 190 MB for the next ones. Nix is now asked through Repology, by name only.
+
+To measure again: `python3 bench/speed.py`. The numbers are in [speed.json](bench/results/speed.json).
 
 ## Does it trigger?
 
