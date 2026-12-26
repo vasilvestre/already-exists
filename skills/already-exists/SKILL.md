@@ -1,6 +1,6 @@
 ---
 name: already-exists
-description: Checks whether a project already does the job. Use BEFORE writing a new Blood tool, app, library or package, starting a new Blood project, or adding a dependency to one, even if the user only says "write me…" or "I need…". Use it the same way before building any other new tool, command, service or index, in any language. Skip it for fixing, renaming, testing, explaining or extending code that already exists, and for throwaway scripts. It lists projects: it is not language documentation.
+description: 'Load this FIRST, before any other skill and before reading the folder, when the user asks for something new: "write me…", "make me…", "I would like…", "I need a tool / command / service / bot / index / library that…", in any language. Someone has often built it already: this searches 26 registries (npm, Packagist, PyPI, crates.io, Go, Docker Hub, Nix, Homebrew, GitHub…) and the Blood projects, so that the user can choose before you write code. Also before adding a dependency. Skip it for a regex, a snippet or a small one-off script, and for fixing, renaming, testing, explaining or extending code that already exists.'
 ---
 
 Look before you write any code. It takes a minute. Run the commands from the user's project.
@@ -13,7 +13,7 @@ Look before you write any code. It takes a minute. Run the commands from the use
 
 2. **One to three registries**, with two or three words and no synonyms:
 
-       blood run <this skill's folder>/search.blood -- --in packagist,github symfony audit log
+       blood run <this skill's folder>/search.blood -- --in packagist,github symfony pdf export
 
    Pick them from what the user asked for, then from the project: a Symfony bundle is on `packagist`, a chart on `helm`, a system tool on `nix`. Put the framework's name in the words when it matters. The registries: `npm` `packagist` `crates` `go` `gems` `hex` `nuget` `maven` `pub` `jsr` `python` `haskell` `perl` `r` `lua` `ocaml` `emacs` `wordpress` `docker` `helm` `terraform` `vscode` `aur` `nix` `github` `gitlab`. Add `github` when you do not know, and for Python: `python` knows only a part of PyPI. `nix`, `python`, `haskell`, `perl`, `r`, `lua`, `ocaml` and `emacs` search names, not descriptions: give one or two words likely to be in the name. Skip this step when the job must be in Blood and step 1 found an official match.
 

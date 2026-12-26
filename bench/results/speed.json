@@ -7,80 +7,82 @@
   "node, with Nix": {
    "first search": {
     "runs": 5,
-    "median_s": 4.066,
-    "min_s": 3.949,
-    "max_s": 4.162,
-    "peak_mb": 577
+    "median_s": 3.773,
+    "min_s": 3.753,
+    "max_s": 4.207,
+    "peak_mb": 575
    },
    "cache_mb": 9.2,
    "next searches": {
     "runs": 30,
-    "median_s": 0.24,
-    "min_s": 0.228,
-    "max_s": 1.125,
-    "peak_mb": 190
+    "median_s": 0.232,
+    "min_s": 0.223,
+    "max_s": 0.272,
+    "peak_mb": 191
    }
   },
   "node": {
    "first search": {
     "runs": 5,
-    "median_s": 1.011,
-    "min_s": 0.926,
-    "max_s": 1.13,
-    "peak_mb": 277
+    "median_s": 1.028,
+    "min_s": 0.965,
+    "max_s": 1.085,
+    "peak_mb": 278
    },
    "cache_mb": 2.3,
    "next searches": {
     "runs": 30,
-    "median_s": 0.096,
-    "min_s": 0.092,
-    "max_s": 0.468,
+    "median_s": 0.094,
+    "min_s": 0.089,
+    "max_s": 0.108,
     "peak_mb": 99
    }
   },
   "blood": {
    "compile": {
     "runs": 3,
-    "median_s": 4.09,
-    "min_s": 4.05,
-    "max_s": 4.6
+    "median_s": 0.872,
+    "min_s": 0.835,
+    "max_s": 0.893,
+    "peak_mb": 339
    },
    "first search": {
     "runs": 5,
-    "median_s": 0.788,
-    "min_s": 0.767,
-    "max_s": 1.042,
+    "median_s": 0.796,
+    "min_s": 0.737,
+    "max_s": 0.853,
     "peak_mb": 142
    },
    "cache_mb": 1.5,
    "next searches": {
     "runs": 30,
-    "median_s": 0.097,
-    "min_s": 0.09,
-    "max_s": 0.451,
+    "median_s": 0.09,
+    "min_s": 0.087,
+    "max_s": 0.098,
     "peak_mb": 16
    }
   },
   "blood --release": {
    "compile": {
     "runs": 3,
-    "median_s": 4.38,
-    "min_s": 4.35,
-    "max_s": 4.43
+    "median_s": 0.917,
+    "min_s": 0.898,
+    "max_s": 0.963,
+    "peak_mb": 340
    },
    "first search": {
     "runs": 5,
-    "median_s": 0.54,
-    "min_s": 0.488,
-    "max_s": 0.59,
+    "median_s": 0.564,
+    "min_s": 0.46,
+    "max_s": 0.605,
     "peak_mb": 141
    },
    "cache_mb": 1.5,
    "next searches": {
     "runs": 30,
-    "median_s": 0.033,
+    "median_s": 0.032,
     "min_s": 0.031,
-    "max_s": 0.16,
+    "max_s": 0.036,
     "peak_mb": 16
    }
   }

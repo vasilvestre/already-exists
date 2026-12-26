@@ -1,0 +1,14 @@
+namespace app;
+
+/// Mean of the values. An empty list should give 0.
+pub fn mean(values: Vec<i64>) -> i64 {
+    let sum = 0i64
+    for v in values { sum = sum + v }
+    sum / (values.len() as i64)
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        std.sys.Stdio.write_out("${mean([1, 2, 3])}\n")?
+    }
+}
