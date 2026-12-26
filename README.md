@@ -10,27 +10,36 @@ Agents like to build. Ask for a small grep in [Blood](https://github.com/anomaly
 npx skills add vasilvestre/already-exists
 ```
 
-Or copy `skills/already-exists` where your agent reads its skills, such as `~/.claude/skills`. It needs Node and nothing else.
+Or copy `skills/already-exists` where your agent reads its skills, such as `~/.claude/skills`. It needs [Blood](https://github.com/anomalyco/blood) 0.0.22 and `curl`. There is nothing to build: `blood run` compiles the search the first time, in about two seconds, and keeps it.
 
 ## How it searches
 
 | Where | What it covers | Do the words leave your machine? |
 | --- | --- | --- |
 | Blood's own apps, [awesome-blood](https://github.com/TechDev009/awesome-blood), [Blood Bank](https://bloodbank.console.so) | About 2,400 Blood projects | No: whole catalogues, kept 12 hours |
-| [Nix](https://search.nixos.org), [Homebrew](https://formulae.brew.sh) | About 40,000 programs and Python libraries | No: whole catalogues, kept 7 days |
-| npm, Packagist, crates.io, GitHub | The registries of the project's language | Yes |
+| [Homebrew](https://formulae.brew.sh) | About 8,600 programs in any language | No: whole catalogue, kept 7 days |
+| 26 registries, below | The one to three that fit the request and the project | Yes |
 | The agent's own web search | The rest | Yes |
 
-The skill forbids client names and private details in the last two. PyPI has no search to call, so Python comes from Nix.
+The skill forbids client names and private details in the last two.
 
-The catalogues live in `~/.cache/already-exists`. The first search downloads about 17 MB, takes about 4 seconds and uses 450 MB of memory while it reads Nix. The next ones take 0.2 seconds.
+The first search also names the registries your project uses, from its files: `composer.json` means Packagist, `Chart.yaml` means Helm. The agent starts from there and from what you asked.
+
+- **Languages:** npm, JSR, Packagist, crates.io, Go, RubyGems, Hex, NuGet, Maven Central, pub.dev
+- **Platforms:** WordPress plugins, Docker Hub, Helm charts, Terraform modules, VS Code extensions (Open VSX), Arch AUR
+- **Through [Repology](https://repology.org), by name only:** Nix, Hackage, CPAN, CRAN, LuaRocks, opam, MELPA, and the part of PyPI it knows. PyPI itself has no search to call.
+- **Code:** GitHub, GitLab
+
+The catalogues live in `~/.cache/already-exists` (1.5 MB). The first search downloads about 6 MB and takes about 3 seconds. The next ones take less than half a second.
 
 You can run it yourself:
 
 ```bash
-node skills/already-exists/search.mjs search grep files
-node skills/already-exists/search.mjs --in npm,packagist,crates,github changelog generator
+blood run skills/already-exists/search.blood -- search grep files
+blood run skills/already-exists/search.blood -- --in packagist,github symfony audit log
 ```
+
+To add a registry, add a line to the table at the top of [search.blood](skills/already-exists/search.blood): its address, and where the name, the description and the rest are in its answer.
 
 It matches words, not meaning, so give it synonyms.
 
@@ -44,7 +53,7 @@ Measured on 2026-12-26. OpenCode ran in [pearl](https://github.com/vasilvestre/p
 | A new tool in no particular language | 3 of 3 | 0 of 9 |
 | A fix, a test, a small addition, a throwaway script | 0 of 4 | 0 of 15 |
 
-The last line should be zero, and is. The registries came after these runs. The description that triggers the skill did not change, and 8 more OpenCode trials on Blood requests all searched first.
+The last line should be zero, and is. The registries and the move from Node to Blood came after these runs. The description that triggers the skill did not change, and 15 of 16 more OpenCode trials on Blood requests searched first.
 
 ## Limits
 
@@ -55,7 +64,7 @@ The last line should be zero, and is. The registries came after these runs. The 
 ## Test
 
 ```bash
-node --test test/already-exists.mjs
+blood test
 ```
 
 No network needed.

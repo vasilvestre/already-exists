@@ -3,23 +3,23 @@ name: already-exists
 description: Checks whether a project already does the job. Use BEFORE writing a new Blood tool, app, library or package, starting a new Blood project, or adding a dependency to one, even if the user only says "write me…" or "I need…". Use it the same way before building any other new tool, command, service or index, in any language. Skip it for fixing, renaming, testing, explaining or extending code that already exists, and for throwaway scripts. It lists projects: it is not language documentation.
 ---
 
-Look before you write any code. It takes a minute.
+Look before you write any code. It takes a minute. Run the commands from the user's project.
 
-1. **Always.** Blood projects, and what Nix and Homebrew package in any language, Python libraries included. Runs on this machine, over downloaded catalogues:
+1. **Always.** Blood projects, and the programs Homebrew packages, in any language. Runs on this machine, over downloaded catalogues:
 
-       node <this skill's folder>/search.mjs search grep find files
+       blood run <this skill's folder>/search.blood -- search grep find files
 
-   Give a few English words for the job, with synonyms. If the results look off, try once more with other words.
+   Give a few English words for the job, with synonyms. If the results look off, try once more with other words. The last line names the registries this project uses.
 
-2. **The registries of the project's language**, two or three words, no synonyms:
+2. **One to three registries**, with two or three words and no synonyms:
 
-       node <this skill's folder>/search.mjs --in npm,github markdown link checker
+       blood run <this skill's folder>/search.blood -- --in packagist,github symfony audit log
 
-   `npm`, `packagist` (PHP), `crates` (Rust), and `github` for anything else or when you do not know. Skip this step when the job must be in Blood and step 1 found an official match.
+   Pick them from what the user asked for, then from the project: a Symfony bundle is on `packagist`, a chart on `helm`, a system tool on `nix`. Put the framework's name in the words when it matters. The registries: `npm` `packagist` `crates` `go` `gems` `hex` `nuget` `maven` `pub` `jsr` `python` `haskell` `perl` `r` `lua` `ocaml` `emacs` `wordpress` `docker` `helm` `terraform` `vscode` `aur` `nix` `github` `gitlab`. Add `github` when you do not know, and for Python: `python` knows only a part of PyPI. `nix`, `python`, `haskell`, `perl`, `r`, `lua`, `ocaml` and `emacs` search names, not descriptions: give one or two words likely to be in the name. Skip this step when the job must be in Blood and step 1 found an official match.
 
-3. **Web search**, when nothing fits so far, or for a service, a plugin or a language without a registry here: one or two searches of three to five words. Long sentences find almost nothing.
+3. **Web search**, when nothing fits so far, or for a service: one or two searches of three to five words. Long sentences find almost nothing.
 
-The words of steps 2 and 3 leave this machine: no client name, no private detail. If a source did not answer or you could not search the web, say so.
+The words of steps 2 and 3 leave this machine: no client name, no private detail. If a source did not answer or you could not search the web, say so. If the `blood` command is missing, say so and go to step 3.
 
 Then:
 
