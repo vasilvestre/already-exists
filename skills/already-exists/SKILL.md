@@ -3,7 +3,9 @@ name: already-exists
 description: 'Load this FIRST, before any other skill, before reading the folder and before answering, when the user asks for something that is not there yet: "write me…", "I would like…", "I need a tool / command / service / bot / index / library that…", or asks if they could have it: "tu penses que je peux…", "on pourrait avoir…", "y a moyen de…", "can I get…". Any language. The same INSIDE an existing project, before you hand-write a part that many projects need: retry, encryption, sorting a table, parser, export, a check for the CI… Someone has often built it already, or the framework in use does it: this looks there, then in 26 registries (npm, Packagist, PyPI, crates.io, Docker Hub, Nix, Homebrew, GitHub…) and the Blood projects, so that the user can choose before you write code. Also before adding a dependency, and before saying that nothing exists. Skip it for a regex, a snippet or a small one-off script, for business rules, and for fixing, renaming, testing or explaining code, or adding an option.'
 ---
 
-Look before you write any code. It takes a minute. Run the commands from the user's project.
+**Small job? Stop here and do it, without any search:** a snippet, a one-off script, a fix, a rename, a business rule, or one more function or option in the code at hand.
+
+Otherwise look before you write any code. It takes a minute. Run the commands from the user's project.
 
 0. **In an existing project, look at home first.** Read its manifest (`composer.json`, `package.json`, `Cargo.toml`…). Does the language, the framework, or a package already installed do the job? Check in its documentation or its code, not from memory. If yes, use it, say so in one line and carry on: no search and no question, since nothing new comes in.
 

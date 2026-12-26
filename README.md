@@ -63,6 +63,25 @@ A laptop that slows itself down changes everything: a run started just after hea
 
 ## Does it trigger?
 
+### The agent alone, against the agent and this skill
+
+No other skill, no plugin, no settings: nothing else can explain the difference. Measured on 2026-12-26.
+
+| Agent | Skill | Requests that call for a search: looked before writing | Small requests: looked for nothing |
+| --- | --- | --- | --- |
+| OpenCode 2.6.3, `muse-ember-1.1` | without | 1 of 22 | - |
+| OpenCode 2.6.3, `muse-ember-1.1` | with | 20 of 22 | 1 of 22 |
+| Claude Code 2.1.358, Opus 5.6 | without | 0 of 8 | - |
+| Claude Code 2.1.358, Opus 5.6 | ponytail (lite) instead | 0 of 8 | - |
+| Claude Code 2.1.358, Opus 5.6 | with `b8d1438` | 8 of 8 | - |
+
+- OpenCode: 11 requests of each kind, 2 trials each. The 2 misses are the same request, sorting a table in a page, which the agent takes for a small addition.
+- Claude Code: 1 trial per request, on 8 of the 11 requests. The skill's current text was only checked on 12 requests: opened in 5 of 5 that call for it, in 0 of 7 small ones.
+- [ponytail](https://github.com/DietrichGebert/ponytail) asks for the simplest solution. We wondered whether it did the work: alone, it does not make Claude look outside.
+- The text `b8d1438`, one paragraph shorter, looked for nothing in 3 of 11 small requests. With 90 other skills around, that never showed.
+
+### With 90 other skills installed
+
 Measured on 2026-12-26 with version `1df744f` of the skill. OpenCode ran in [pearl](https://github.com/vasilvestre/pearl) with `muse-ember-1.1` and 90 other skills installed: 16 requests, 3 trials each, with and without this skill.
 
 | Requests | Skill | Trials | Searched | Named an existing project | Asked the user | Wrote code | Median time | Median tokens in, not cached | Median tokens out |
@@ -102,21 +121,25 @@ Real requests often come up there ("add a retry", "check the links of my docs"),
 - All the other requests are in French.
 - Sorting a table never triggers it (0 of 2): the agent takes it for a small addition.
 - The previous version looked first in 2 of 6 trials on the three added requests.
-- Not measured again with Claude Code.
+
+Claude Code 2.1.358 with Opus 5.6, 1 trial per request, in its author's own setup: version `b8d1438` was opened in 17 of 17 requests that call for it, and in 0 of 11 small ones. It searched outside in 13 of the 17. In two others the framework already did the job, in one a tool already installed did, and in the last one it answered without searching. Five trials ran to the end: four stopped to ask the user, and the fifth turned on the retry option of Symfony, as it should. That setup also has a note that says to check what exists before building, which helps. These trials are not in history.tsv.
 
 ### Over time
 
 Models get better. One day they may look before they build without being told, and this skill will only cost tokens. The bench stays here to see that day come: run it again when a new model is out, add its lines to [history.tsv](bench/results/history.tsv), and compare the agent alone ("-") with the agent and the skill.
 
-| Date | Model | OpenCode | Skill | Limit | Requests | Looked first, when it should | Asked the user | Looked first, when it should not | Median tokens in, not cached |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-26 | muse-ember-1.1 | 2.6.3 | - | 240 s | 16 | 2 of 30 | 0 of 30 | 0 of 18 | 50k |
-| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 1df744f | 100 s | 14 | 2 of 6 | 2 of 6 | 1 of 11 | 68k |
-| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 1df744f | 240 s | 16 | 24 of 30 | 24 of 30 | 0 of 18 | 39k |
-| 2026-12-26 | muse-ember-1.1 | 2.6.3 | b6fa5f3 | 100 s | 5 | 7 of 10 | 5 of 10 | - | 233k |
-| 2026-12-26 | muse-ember-1.1 | 2.6.3 | b8d1438 | 100 s | 31 | 35 of 36 | 32 of 36 | 0 of 15 | 44k |
+| Date | Model | OpenCode | Other skills | Skill | Limit | Requests | Looked first, when it should | Asked the user | Looked first, when it should not | Median tokens in, not cached |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 0 | - | 100 s | 11 | 1 of 22 | 2 of 22 | - | 59k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 0 | 15f63a6 | 100 s | 22 | 20 of 22 | 17 of 22 | 1 of 22 | 14k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 0 | b8d1438 | 100 s | 22 | 19 of 22 | 16 of 22 | 3 of 11 | 52k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 90 | - | 240 s | 16 | 2 of 30 | 0 of 30 | 0 of 18 | 50k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 90 | 1df744f | 100 s | 14 | 2 of 6 | 2 of 6 | 1 of 11 | 68k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 90 | 1df744f | 240 s | 16 | 24 of 30 | 24 of 30 | 0 of 18 | 39k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 90 | b6fa5f3 | 100 s | 5 | 7 of 10 | 5 of 10 | - | 233k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 90 | b8d1438 | 100 s | 31 | 35 of 36 | 32 of 36 | 0 of 15 | 44k |
 
-Compare two lines only when they ran the same requests with the same time limit: here `b6fa5f3` got the hardest ones only, and the agent alone was not measured inside existing projects. "Skill" is the version of its text, as `git hash-object` names it. `b6fa5f3` was a draft, one example away from `b8d1438`.
+Compare two lines only when they ran the same requests with the same time limit and the same number of other skills: here `b6fa5f3` got the hardest ones only. "Skill" is the version of its text, as `git hash-object` names it. `b6fa5f3` was a draft, one example away from `b8d1438`.
 
 The summary is also on the [benchmark page](https://vasilvestre.dev/not-oh-my-opencode/bench/plugins.html) of not-oh-my-opencode. How to run it is at the top of [agents.py](bench/agents.py). It is not part of the tests: it needs a model and spends its quota.
 

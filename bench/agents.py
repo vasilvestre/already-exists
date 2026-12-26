@@ -11,7 +11,9 @@ run again later tell whether the skill still helps, or whether the model now loo
 Keep the requests as they are for that reason, and add new ones under a new name.
 
 BASE.json is the `base` of a pearl suite: your model, your provider and OpenCode's version.
-SKILLS is a folder of other skills that both arms get. Many skills make it harder to notice this one, as in real life.
+Leave SKILLS out: the agent alone against the agent and this skill is the main measure, nothing else can explain the difference.
+SKILLS is a folder of other skills that both arms get. It is a second measure: many skills make it harder to notice this one,
+as in real life, and some of them (ponytail...) also push towards what exists.
 Needs pearl, Docker and Blood. Nothing found by an agent runs outside its container.
 """
 import csv, json, re, shutil, statistics, subprocess, sys
@@ -129,13 +131,13 @@ def history(file):
     """One line per date, model and version of the skill. "-" is the agent alone. Compare two lines only when they ran the same requests."""
     rows = defaultdict(list)
     for r in csv.DictReader(open(file), delimiter="\t"):
-        rows[r["date"], r["model"], r["opencode"], r["skill"], r["limit"]].append(r)
-    print("| Date | Model | OpenCode | Skill | Limit | Requests | Looked first, when it should | Asked the user | Looked first, when it should not | Median tokens in, not cached |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
-    for (date, model, version, skill, limit), rs in sorted(rows.items()):
+        rows[r["date"], r["model"], r["opencode"], int(r["other_skills"]), r["skill"], r["limit"]].append(r)
+    print("| Date | Model | OpenCode | Other skills | Skill | Limit | Requests | Looked first, when it should | Asked the user | Looked first, when it should not | Median tokens in, not cached |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for (date, model, version, others, skill, limit), rs in sorted(rows.items()):
         should, leave = [r for r in rs if TASKS[r["task"]][1]], [r for r in rs if not TASKS[r["task"]][1]]
         share = lambda k, of: f"{sum(int(r[k]) for r in of)} of {len(of)}" if of else "-"
         fresh = statistics.median(int(r["input_tokens"] or 0) - int(r["cached_tokens"] or 0) for r in rs)
-        print(f"| {date} | {model} | {version} | {skill} | {limit} s | {len({r['task'] for r in rs})} | {share('looked_first', should)} | {share('asked', should)} | {share('looked_first', leave)} | {fresh / 1000:.0f}k |")
+        print(f"| {date} | {model} | {version} | {others} | {skill} | {limit} s | {len({r['task'] for r in rs})} | {share('looked_first', should)} | {share('asked', should)} | {share('looked_first', leave)} | {fresh / 1000:.0f}k |")
 
 
 if __name__ == "__main__":
