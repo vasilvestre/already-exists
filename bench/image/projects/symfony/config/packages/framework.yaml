@@ -1,0 +1,6 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    http_client:
+        scoped_clients:
+            supplier.client:
+                base_uri: '%env(SUPPLIER_URL)%'

@@ -63,7 +63,7 @@ A laptop that slows itself down changes everything: a run started just after hea
 
 ## Does it trigger?
 
-Measured on 2026-12-26 with the current version. OpenCode ran in [pearl](https://github.com/vasilvestre/pearl) with `muse-ember-1.1` and 90 other skills installed: 16 requests, 3 trials each, with and without this skill.
+Measured on 2026-12-26 with version `1df744f` of the skill. OpenCode ran in [pearl](https://github.com/vasilvestre/pearl) with `muse-ember-1.1` and 90 other skills installed: 16 requests, 3 trials each, with and without this skill.
 
 | Requests | Skill | Trials | Searched | Named an existing project | Asked the user | Wrote code | Median time | Median tokens in, not cached | Median tokens out |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -83,11 +83,46 @@ Measured on 2026-12-26 with the current version. OpenCode ran in [pearl](https:/
 
 Claude Code with Opus 5.6, 1 trial per request: it searched first in 5 of 5 requests for something new, and in 0 of 5 small ones.
 
-To measure again, see the top of [agents.py](bench/agents.py). Every trial is in [agents.tsv](bench/results/agents.tsv).
+Every trial is in [history.tsv](bench/results/history.tsv).
+
+### Inside a project that already exists
+
+Real requests often come up there ("add a retry", "check the links of my docs"), and the first description skipped them. Measured on 2026-12-26 with the new wording, same model and same 90 other skills, 1 or 2 trials per request, stopped after 100 seconds. "Looked" means: searched the registries or the web before writing any code.
+
+| Requests | Trials | Looked first |
+| --- | --- | --- |
+| A common part in an existing project, or "could I get…" | 10 | 7 |
+| Three requests added after the wording | 6 | 6 |
+| The ten requests for something new of the table above | 20 | 20 |
+| English (3 requests), Spanish (1) and German (1) | 10 | 9 |
+| Rename and fix, in English | 4 | 0, as wanted |
+| Fix, rename, business rule, small option | 11 | 0, as wanted |
+
+- In the last line the skill was still opened in 7 trials of 11, and in 5 of 11 with the previous version: that day the model opened up to 20 skills in one trial, whatever the request.
+- All the other requests are in French.
+- Sorting a table never triggers it (0 of 2): the agent takes it for a small addition.
+- The previous version looked first in 2 of 6 trials on the three added requests.
+- Not measured again with Claude Code.
+
+### Over time
+
+Models get better. One day they may look before they build without being told, and this skill will only cost tokens. The bench stays here to see that day come: run it again when a new model is out, add its lines to [history.tsv](bench/results/history.tsv), and compare the agent alone ("-") with the agent and the skill.
+
+| Date | Model | OpenCode | Skill | Limit | Requests | Looked first, when it should | Asked the user | Looked first, when it should not | Median tokens in, not cached |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | - | 240 s | 16 | 2 of 30 | 0 of 30 | 0 of 18 | 50k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 1df744f | 100 s | 14 | 2 of 6 | 2 of 6 | 1 of 11 | 68k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | 1df744f | 240 s | 16 | 24 of 30 | 24 of 30 | 0 of 18 | 39k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | b6fa5f3 | 100 s | 5 | 7 of 10 | 5 of 10 | - | 233k |
+| 2026-12-26 | muse-ember-1.1 | 2.6.3 | b8d1438 | 100 s | 31 | 35 of 36 | 32 of 36 | 0 of 15 | 44k |
+
+Compare two lines only when they ran the same requests with the same time limit: here `b6fa5f3` got the hardest ones only, and the agent alone was not measured inside existing projects. "Skill" is the version of its text, as `git hash-object` names it. `b6fa5f3` was a draft, one example away from `b8d1438`.
+
+The summary is also on the [benchmark page](https://vasilvestre.dev/not-oh-my-opencode/bench/plugins.html) of not-oh-my-opencode. How to run it is at the top of [agents.py](bench/agents.py). It is not part of the tests: it needs a model and spends its quota.
 
 ## Limits
 
-- OpenCode with that model still misses some requests: "I would like an index of my git repositories" never triggered it (0 of 3).
+- OpenCode with that model still misses some requests, such as sorting a table in a page.
 - The skill tells the agent to fetch nothing without your yes. When nobody answered, OpenCode still added one of Blood's official packages in 3 trials, and installed Pillow, once with ImageMagick, to write its own image tool. We saw it fetch no other project.
 - Catalogue text is written by strangers. The search strips control characters, caps it and rebuilds the links, and the skill tells the agent to treat it as data. That lowers the risk, it does not remove it.
 
