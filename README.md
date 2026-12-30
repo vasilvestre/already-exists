@@ -10,7 +10,7 @@ Agents like to build. Ask for a small grep in [Blood](https://github.com/anomaly
 npx skills add vasilvestre/already-exists
 ```
 
-Or copy `skills/already-exists` where your agent reads its skills, such as `~/.claude/skills`. It needs [Blood](https://github.com/anomalyco/blood) 0.0.26 and `curl`. There is nothing to build: `blood run` compiles the search the first time, in about a second, and keeps it.
+Or copy `skills/already-exists` where your agent reads its skills, such as `~/.claude/skills`. It needs [Blood](https://github.com/anomalyco/blood) 0.0.28 and `curl`. There is nothing to build: `blood run` compiles the search the first time, in about a second, and keeps it.
 
 ## How it searches
 
